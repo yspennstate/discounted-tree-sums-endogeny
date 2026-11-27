@@ -6,6 +6,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -25,6 +26,8 @@
 
 \title[Non-endogeny for discounted tree sums]{Non-endogenous fixed points of the discounted tree sum equation: the regular case}
 \author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
 \date{}
 
 \usepackage{xurl}
@@ -43,7 +46,9 @@ that the conjecture, for all nonzero $Y$ at once, is equivalent to the absence o
 nonnull finite endogenous solution of the homogeneous equation. When the weights have a
 characteristic exponent, the disintegration theorem of Alsmeyer, Biggins and Meiners
 shows that the conditional supremum is infinite on the survival event of an endogenous
-fixed point of the smoothing transform, and the conjecture holds.
+fixed point of the smoothing transform, and the conjecture holds. Without one it can fail:
+when every weight is $c\in(0,1)$ and the offspring generating function is $1-(1-s)^c$,
+every $\mu_a$ is endogenous.
 \end{abstract}
 
 \maketitle
@@ -67,13 +72,15 @@ X=\sup_{\varnothing=v_0,v_1,v_2,\dots}\ \sum_{d\ge 0}\eta_{v_d}L(v_d),
 the supremum being over rays from the root, is a solution of \eqref{eq:rde} whenever it is
 finite almost surely, and its law $\mu$ is the lower invariant measure. When the weights come from a
 branching random walk, the finiteness of $X$ is studied by A\"id\'ekon, Hu and Shi \cite{AHS},
-who partly answer Open Problem~31 of \cite{AB}. Dropping $\eta$
+and Zhang \cite{Z} treats a constant discount with independent and identically distributed
+vertex variables; both give partial answers to Open Problem~31 of \cite{AB}. Skiredj and
+Berrada \cite{SB} give conditions under which discounted marked path sums are finite. Dropping $\eta$
 gives the homogeneous equation
 \begin{equation}\label{eq:hom}
 Y\stackrel{d}{=}\sup_{i\ge 1}\xi_i Y_i\qquad\text{on } [0,\infty).
 \end{equation}
 Aldous and Bandyopadhyay proved the following \cite[Corollary~33]{AB}: if $X$ in
-\eqref{eq:X} is finite almost surely and $\dist(Y)$ is a nonzero solution of
+\eqref{eq:X} is finite almost surely (that is, well defined in the sense of \cite{AB}) and $\dist(Y)$ is a nonzero solution of
 \eqref{eq:hom}, then for every $a\ge 0$ the iterates of the map of \eqref{eq:rde} started
 at $\dist(aY)$ converge to an invariant measure $\mu_a$; if moreover
 \begin{equation}\label{eq:39}
@@ -103,7 +110,8 @@ Our first result reduces the conjecture to a statement about \eqref{eq:hom} alon
 Suppose $X$ in \eqref{eq:X} is finite almost surely and let $\dist(Y)$ be a nonzero
 solution of \eqref{eq:hom}.
 \begin{enumerate}
-\item[(a)] $M$ is an endogenous solution of \eqref{eq:hom} on $[0,\infty]$, and
+\item[(a)] $M$ is an endogenous solution of \eqref{eq:hom} on $[0,\infty]$, with the
+convention $0\cdot\infty=0$, and
 $M\ge Y_\varnothing$ almost surely.
 \item[(b)] If the recursive tree process of $Y$ is endogenous, then $\mu_a$ is endogenous
 for every $a\ge0$.
@@ -138,8 +146,15 @@ transform due to Alsmeyer, Biggins and Meiners \cite[Theorem~8.3]{ABM}: conditio
 the weights, $1/Y_\varnothing$ has a Weibull-type survival function
 $\exp(-Wh(t)t^{\alpha})$ with $W$ an endogenous fixed point of the smoothing transform with
 weights $(\xi_i^{\alpha})$, so $Y_\varnothing$ is conditionally unbounded on $\{W>0\}$.
-Theorem~\ref{thm:regular} covers Examples~37 and~38 of \cite{AB}; see
-Section~\ref{sec:remarks}, which also discusses what remains open.
+Theorem~\ref{thm:regular} covers Example~38 of \cite{AB}, and Example~37 when the mean
+offspring number is finite and larger than $1$; see Section~\ref{sec:remarks}, which also discusses what remains open.
+
+Without a characteristic exponent the conjecture can fail. In
+Proposition~\ref{prop:sibuya} the weights are a constant $c\in(0,1)$ on a Galton--Watson
+tree with offspring generating function $1-(1-s)^c$, so that $m(\theta)=\infty$ for every
+$\theta$. In this example every nonzero solution of \eqref{eq:hom} is endogenous, and for $\eta$
+uniform on $[0,1]$ the measures $\mu_a$, $a>0$, are endogenous although \eqref{eq:39}
+holds.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -392,6 +407,76 @@ Hence $M=\infty$ almost surely on $\{W>0\}$, an event of positive probability, a
 Theorem~\ref{thm:main}(c) completes the proof.
 \end{proof}
 
+\begin{remark}\label{rem:boundary}
+The hypothesis $m(p)<1$ enters the proof only through Lemmas~\ref{lem:assumptions}
+and~\ref{lem:unbounded}, and the second is used only to exclude a solution of
+\eqref{eq:hom} that is a positive constant. Conditions (A1) and (A3) exclude it as well. A
+constant $c>0$ solves \eqref{eq:hom} only if $\sup_i\xi_i=1$ almost surely. If
+$m(\alpha)=1$, then $\E\#\{i:\xi_i>1/2\}\le 2^{\alpha}$, so almost surely the supremum is
+attained, some $\xi_i$ equals $1$, and $\sum_i\xi_i^{\alpha}\ge1$. Since this sum has mean
+$1$, it equals $1$ almost surely, so every other weight vanishes and $(\xi_i)$ lies in
+$\{0,1\}^{\N}$ almost surely, against (A1). Hence the conclusion of
+Theorem~\ref{thm:regular} holds whenever $X$ is finite almost surely and (A1)--(A3), (A4b)
+and (A5) hold for some $\alpha>0$. This includes the boundary case $m'(\alpha)=0$, in which
+no $p$ has $m(p)<1$; there (A5) holds by \cite[Proposition~2.1]{ABM} when $N<\infty$
+almost surely.
+\end{remark}
+
+\section{A case without a characteristic exponent}\label{sec:sibuya}
+
+Fix $c\in(0,1)$ and let $N$ have generating function
+$f(s)=\E s^N=1-(1-s)^c$, that is $\Pb(N=k)=c\,\Gamma(k-c)/(\Gamma(1-c)\,k!)$ for
+$k\ge1$. Then $N\ge1$, $N<\infty$ almost surely and $\E N=\infty$. Put $\xi_i=c$ for
+$i\le N$ and $\xi_i=0$ for $i>N$. Here $m(\theta)=c^\theta\E N=\infty$ for every
+$\theta\ge0$, so Theorem~\ref{thm:regular} does not apply, and the moment condition of
+\cite[Theorem~32]{AB} fails as well; Corollary~33 of \cite{AB} asks only that $X$ be finite
+almost surely, which Proposition~\ref{prop:sibuya} checks. Example~37 of \cite{AB}, in its Galton--Watson form, assumes
+$\E N<\infty$; here $\E N=\infty$.
+
+\begin{proposition}\label{prop:sibuya}
+In this setting every nonzero solution of \eqref{eq:hom} is endogenous; the exponential
+law with mean one is such a solution. If $\eta$ is bounded, then $X$ in \eqref{eq:X} is
+finite and, for every nonzero solution $\dist(Y)$ of \eqref{eq:hom} and every $a\ge0$, the
+measure $\mu_a$ is endogenous. In particular, if $\eta$ is uniform on $[0,1]$ and
+independent of $N$, then \eqref{eq:39} holds and Conjecture~\ref{conj} fails.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the distribution function of a nonzero solution and $S=1-F$. Since
+$\sup_i\xi_iY_i=c\max_{i\le N}Y_i$, equation \eqref{eq:hom} reads $F(x)=f(F(x/c))$, that is
+$S(x)=S(x/c)^c$ for $x\ge0$; the function $S(x)=e^{-x}$ satisfies it. Let $D_n$ be the set
+of vertices $v$ with $|v|=n$ and $L(v)>0$, and $K_n=\# D_n$. Then $K_n$ is the size of the
+$n$th generation of a Galton--Watson process with offspring generating function $f$, so
+$\E s^{K_n}=f_n(s)=1-(1-s)^{c^n}$; this offspring law belongs to the family studied by
+Sagitov and Lindo \cite{SL}, for which the iterates are explicit.
+
+Let $(Y_v)$ be the invariant recursive tree process and $\cA_n=\sigma(\theta_w:|w|<n)$.
+Iterating the recursion gives $Y_\varnothing=c^n\max_{v\in D_n}Y_v$, where $D_n$ is
+$\cA_n$-measurable and the $Y_v$, $|v|=n$, are independent with law $F$ and independent
+of $\cA_n$. Fix $x\ge0$, put $s_n=S(xc^{-n})$ and
+$p_n=\Pb(Y_\varnothing\le x\mid\cA_n)=(1-s_n)^{K_n}$. Iterating $S(x)=S(x/c)^c$ gives
+$S(x)=s_n^{c^n}$, hence
+\[
+\E p_n=f_n(1-s_n)=1-s_n^{c^n}=F(x),\qquad
+\E p_n^2=f_n\big((1-s_n)^2\big)=1-\big(s_n(2-s_n)\big)^{c^n}=1-S(x)(2-s_n)^{c^n}.
+\]
+Therefore
+\[
+\E\operatorname{Var}\big(\mathbf 1\{Y_\varnothing\le x\}\mid\cA_n\big)=\E p_n-\E p_n^2
+=S(x)\big((2-s_n)^{c^n}-1\big)\le 2^{c^n}-1 .
+\]
+Since $\cA_n\subset\Ga$, the left side bounds
+$\E\operatorname{Var}(\mathbf 1\{Y_\varnothing\le x\}\mid\Ga)$, which is therefore $0$. So
+$\mathbf 1\{Y_\varnothing\le x\}$ is $\Ga$-measurable up to a null set for every rational
+$x\ge0$, and $Y_\varnothing$ is $\Ga$-measurable: the solution is endogenous.
+
+If $\eta\le b$ almost surely, every ray sum in \eqref{eq:X} is at most
+$b\sum_{d\ge0}c^d=b/(1-c)$, so $X$ is finite, and Theorem~\ref{thm:main}(b) shows that
+every $\mu_a$ is endogenous. For $\eta$ uniform on $[0,1]$ and independent of $N$,
+condition \eqref{eq:39} holds, the measures $\mu_a$ are distinct by
+\cite[Corollary~33]{AB}, and for $a>0$ they are endogenous, contrary to the conjecture.
+\end{proof}
+
 \section{Examples and remarks}\label{sec:remarks}
 
 \begin{example}
@@ -401,7 +486,10 @@ $(Y_v)$ is independent of $\Ga$, so $M=\infty$ and, for any bounded $\eta\ge0$, 
 with $a>0$ is endogenous. In contrast, with two children of weight $1$ and $\eta=0$ the
 constant $Y=1$ is an endogenous solution and $\mu_a=\delta_a$ is endogenous for every $a$,
 as Theorem~\ref{thm:main}(b) predicts; here $m\equiv2$ and Theorem~\ref{thm:regular} does
-not apply.
+not apply. Since $\eta=0$ satisfies \eqref{eq:39}, the conclusion of
+Conjecture~\ref{conj} already fails in this degenerate case;
+Proposition~\ref{prop:sibuya} gives a case with weights below $1$ and $\eta$ uniform on
+$[0,1]$.
 \end{example}
 
 \begin{example}
@@ -410,7 +498,10 @@ variable of a Galton--Watson tree. If $1<\E N<\infty$ then $m(\theta)=c^\theta\E
 Theorem~\ref{thm:regular} applies with $\theta_0=0$ and $\alpha=\log\E N/\log(1/c)$. In
 Example~38 of \cite{AB}, $\xi_i=e^{-\zeta_i}$ with $(\zeta_i)$ the points of a rate one
 Poisson process; then $N=\infty$, $m(\theta)=1/\theta$, $\alpha=1$, and $W_1=\sum_ie^{-\zeta_i}$
-has finite second moment, so the hypotheses hold. In both examples every invariant measure
+has finite second moment, so the hypotheses hold. For this example Aldous and
+Bandyopadhyay \cite{AB} observe after their Proposition~39 that the invariant recursive tree processes
+of the nonzero solutions of \eqref{eq:hom} are not endogenous; Theorem~\ref{thm:regular}
+gives the same conclusion for the measures $\mu_a$. In both examples every invariant measure
 $\mu_a$, $a>0$, built from a nonzero solution of \eqref{eq:hom} is non-endogenous.
 \end{example}
 
@@ -420,10 +511,17 @@ intermediate situation: the process of $Y$ is never endogenous and $M$ is infini
 positive probability. Outside the regular case, a counterexample to Conjecture~\ref{conj}
 must come from an endogenous solution of \eqref{eq:hom} on $[0,\infty)$ other than
 $\delta_0$, and when $m(p)<1$ for some $p>0$ such a solution must have unbounded support by
-Lemma~\ref{lem:unbounded}. Two cases remain open: weights without a characteristic
-exponent, where $m$ jumps from $\infty$ to a value at most $1$ (the case studied for the
-min-type equation by Jagers and R\"osler \cite{JR} and Alsmeyer and Meiners \cite{AM}), and
-infinitely many positive weights for which $\E W_1\log^+W_1=\infty$.
+Lemma~\ref{lem:unbounded}. When $m(\theta)=\infty$ for every $\theta$, an endogenous
+solution other than $\delta_0$ can exist, and then the conjecture fails
+(Proposition~\ref{prop:sibuya}); which laws with $m\equiv\infty$ admit one is not decided
+here. Remark~\ref{rem:boundary} extends Theorem~\ref{thm:regular} to the boundary case
+$m'(\alpha)=0$ when (A4b) and (A5) hold. Cases it does not cover include the following. In the first, $m$ jumps
+from $\infty$ to a value at most $1$; this is the case studied for the min-type equation by
+Jagers and R\"osler \cite{JR} and Alsmeyer and Meiners \cite{AM}. In the second,
+$\inf_\theta m(\theta)=1$ is not attained, for instance when the number of weights equal to
+$1$ has mean $1$ and the other positive weights lie in $(0,1)$. In the third,
+$\inf_\theta m(\theta)>1$. In the fourth, there are infinitely many positive weights and no
+$W$ as in (A5) is available, as may happen when $\E W_1\log^+W_1=\infty$.
 \end{remark}
 
 \begin{remark}
@@ -439,7 +537,7 @@ and transfers its failure through the conditional supremum $M$ in the other.
 
 This research was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant 4101/25).
 
-This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+This paper is part of a broader research project on proving open problems with AI systems. This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
 
 \section*{Declaration of competing interest}
 
@@ -458,7 +556,7 @@ No data or code were used. The source of this manuscript is in the repository
 
 The paper is part of the Math Brain project, whose public repository is \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{AB}
 D.~J.~Aldous and A.~Bandyopadhyay, A survey of max-type recursive distributional
@@ -470,7 +568,8 @@ transform, \emph{Ann. Probab.} 40 (2012), 2069--2105.
 
 \bibitem{AHS}
 E.~A\"id\'ekon, Y.~Hu and Z.~Shi, Boundedness of discounted tree sums, \emph{Acta Math. Sin.
-(Engl. Ser.)} 42 (2026), 1639--1661. arXiv:2409.01048.
+(Engl. Ser.)} 42 (2026), no.~6, 1639--1661. doi:10.1007/s10114-026-4459-4.
+arXiv:2409.01048.
 
 \bibitem{AM}
 G.~Alsmeyer and M.~Meiners, A min-type stochastic fixed-point equation related to the
@@ -496,6 +595,19 @@ Probab.} 43 (2006), 687--703.
 \bibitem{RSS}
 B.~R\'ath, J.~M.~Swart and M.~Sz\H{o}ke, A phase transition between endogeny and
 nonendogeny, \emph{Electron. J. Probab.} 27 (2022), 1--43. arXiv:2103.14408.
+
+\bibitem{SB}
+A.~Skiredj and I.~Berrada, Persistent occupation and critical marked sums on branching
+random walks, preprint, 2026. arXiv:2610.33897.
+
+\bibitem{SL}
+S.~Sagitov and A.~Lindo, A special family of Galton--Watson processes with explosions, in
+\emph{Branching Processes and Their Applications}, Lect. Notes Stat. 219, Springer, Cham,
+2016, 237--254. arXiv:1502.07538.
+
+\bibitem{Z}
+Z.~Zhang, Boundedness of discounted branching random walks via generic chaining, preprint,
+2026. arXiv:2602.18919.
 
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
 

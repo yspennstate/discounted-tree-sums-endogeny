@@ -14,6 +14,17 @@ endogenous solution on [0, infinity) other than the point mass at 0. When the we
 exponent (with the L log L condition if there are infinitely many positive weights), the disintegration theorem of
 Alsmeyer, Biggins and Meiners (Ann. Probab. 40 (2012)) shows that M is infinite on the survival event of an
 endogenous fixed point of the smoothing transform, and the conjecture holds. Examples 37 and 38 of the survey are
-covered. Weights without a characteristic exponent remain open.
+covered.
 
-- `paper/main.tex`, `paper/main.pdf`: the paper (6 pages).
+Without a characteristic exponent the conjecture can fail. If every weight equals c in (0,1) and the number of
+children has generating function 1-(1-s)^c (finite, with infinite mean), every solution of the homogeneous equation
+is endogenous; with eta uniform on [0,1] the measures mu_a, a > 0, are then distinct and all endogenous. The
+explicit iterates of this generating function are due to Sagitov and Lindo (2016). Which laws with m identically
+infinite admit such a solution is not decided.
+
+The same argument covers the boundary case m'(alpha) = 0 when the Alsmeyer-Biggins-Meiners assumptions hold, for
+instance with finitely many children and m finite somewhere below alpha. Cases still open include weights for which m jumps from infinity to a value at
+most 1, weights with inf m = 1 not attained or inf m > 1, and infinitely many positive weights without a fixed point
+of the smoothing transform, as may happen without the L log L condition.
+
+- `paper/main.tex`, `paper/main.pdf`: the paper (8 pages).
