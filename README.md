@@ -1,5 +1,7 @@
 # Non-endogenous fixed points of the discounted tree sum equation: the regular case
 
+Zenodo: [doi:10.5281/zenodo.24064346](https://doi.org/10.5281/zenodo.24064346) (all versions).
+
 Yitzchak Shmalo
 
 Aldous and Bandyopadhyay (A survey of max-type recursive distributional equations, Ann. Appl. Probab. 15 (2005),
