@@ -1,5 +1,7 @@
 # Non-endogenous fixed points of the discounted tree sum equation: the regular case
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24064346](https://doi.org/10.5281/zenodo.24064346) (all versions).
 
 Yitzchak Shmalo
